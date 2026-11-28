@@ -10,12 +10,11 @@ CAMISAS = [
     {
         "id": "santos-iii",
         "nome": "Santos Camisa III",
-        "busca": "Camisa Santos III Umbro",
+        "busca": "Camisa Santos III 26/27 Umbro",
         "incluir": ["iii", "3", "third", "preta", "preto"],
         "excluir": [
             "infantil", "juvenil", "feminina", "baby", "goleiro", "treino",
-            "camisa i ", "camisa ii", "of.1", "of. 1", "oficial 1", "branca",
-            "2023", "2024", "23/24", "24/25"
+            "camisa i ", "camisa ii", "of.1", "of. 1", "oficial 1", "branca"
         ],
     },
     {
@@ -25,23 +24,23 @@ CAMISAS = [
         "incluir": ["city"],
         "excluir": [
             "infantil", "juvenil", "feminina", "baby", "goleiro", "treino",
-            "camisa ii", "camisa iii", "away", "third", "24/25", "23/24"
+            "camisa ii", "camisa iii", "away", "third", "24/25", "26/27"
         ],
     },
     {
-        "id": "mancity-ii-25-26",
-        "nome": "Man City Camisa II 25/26",
-        "busca": "Camisa Manchester City II 25/26 Away Puma",
-        "incluir": ["city"],
+        "id": "mancity-ii-26-27",
+        "nome": "Man City Camisa II 26/27",
+        "busca": "Camisa Manchester City Away 26/27 Puma",
+        "incluir": ["city", "away", "ii", "2"],
         "excluir": [
             "infantil", "juvenil", "feminina", "baby", "goleiro", "treino",
-            "camisa i ", "camisa iii", "home", "third", "24/25", "23/24"
+            "camisa i ", "home", "third", "24/25", "25/26"
         ],
     },
     {
         "id": "bragantino-third",
         "nome": "Red Bull Bragantino Third",
-        "busca": "Camisa Red Bull Bragantino III Puma",
+        "busca": "Camisa Red Bull Bragantino III 2026 Puma",
         "incluir": ["iii", "3", "third"],
         "excluir": [
             "infantil", "juvenil", "feminina", "baby", "goleiro", "treino",
@@ -127,6 +126,60 @@ def link_valido(url):
     return True
 
 
+def extrair_ofertas_de_item(item, camisa, ofertas_filtradas):
+    loja_original = item.get("source", "")
+    loja_lower = loja_original.lower()
+    link_item = item.get("link", "")
+
+    if link_valido(link_item) and any(alvo in loja_lower for alvo in LOJAS_ALVO):
+        nome_loja = normalizar_loja(loja_original)
+        preco_bruto = item.get("price", "").replace("agora", "").strip()
+        valor_num = limpar_preco(preco_bruto)
+
+        if 0 < valor_num < 99999.99:
+            if (
+                nome_loja not in ofertas_filtradas
+                or valor_num < ofertas_filtradas[nome_loja]["valor_num"]
+            ):
+                ofertas_filtradas[nome_loja] = {
+                    "loja": nome_loja,
+                    "preco_texto": preco_bruto if "R$" in preco_bruto else f"R$ {preco_bruto}",
+                    "valor_num": valor_num,
+                    "link": link_item.strip(),
+                }
+
+    # Extrai sub-ofertas / vendedores secundários quando presentes no payload do Serper
+    for chave_lista in ["stores", "offers", "sellers", "shopping_results", "variants"]:
+        sub_lista = item.get(chave_lista)
+        if isinstance(sub_lista, list):
+            for sub in sub_lista:
+                if not isinstance(sub, dict):
+                    continue
+                sub_titulo = sub.get("title") or item.get("title", "")
+                if not titulo_valido(sub_titulo, camisa):
+                    continue
+                sub_loja = sub.get("source") or sub.get("store") or sub.get("seller") or ""
+                sub_loja_low = sub_loja.lower()
+                sub_link = sub.get("link") or link_item
+                if not link_valido(sub_link):
+                    continue
+                if any(alvo in sub_loja_low for alvo in LOJAS_ALVO):
+                    nome_sub = normalizar_loja(sub_loja)
+                    preco_raw = str(sub.get("price") or sub.get("extracted_price") or "").replace("agora", "").strip()
+                    val_sub = limpar_preco(preco_raw)
+                    if 0 < val_sub < 99999.99:
+                        if (
+                            nome_sub not in ofertas_filtradas
+                            or val_sub < ofertas_filtradas[nome_sub]["valor_num"]
+                        ):
+                            ofertas_filtradas[nome_sub] = {
+                                "loja": nome_sub,
+                                "preco_texto": preco_raw if "R$" in preco_raw else f"R$ {preco_raw}",
+                                "valor_num": val_sub,
+                                "link": sub_link.strip(),
+                            }
+
+
 def buscar_precos():
     if not API_KEY:
         raise RuntimeError("A variável de ambiente SERPER_API_KEY não está definida.")
@@ -143,7 +196,7 @@ def buscar_precos():
             "q": camisa["busca"],
             "gl": "br",
             "hl": "pt-br",
-            "num": 60,
+            "num": 80,
         }
         response = requests.post(url, headers=headers, json=payload, timeout=30)
         response.raise_for_status()
@@ -161,31 +214,7 @@ def buscar_precos():
             if not imagem_escolhida and item.get("imageUrl"):
                 imagem_escolhida = item.get("imageUrl", "")
 
-            link_item = item.get("link", "")
-            if not link_valido(link_item):
-                continue
-
-            loja_original = item.get("source", "")
-            loja_lower = loja_original.lower()
-
-            if any(alvo in loja_lower for alvo in LOJAS_ALVO):
-                nome_loja = normalizar_loja(loja_original)
-                preco_bruto = item.get("price", "").replace("agora", "").strip()
-                valor_num = limpar_preco(preco_bruto)
-
-                if valor_num >= 99999.99:
-                    continue
-
-                if (
-                    nome_loja not in ofertas_filtradas
-                    or valor_num < ofertas_filtradas[nome_loja]["valor_num"]
-                ):
-                    ofertas_filtradas[nome_loja] = {
-                        "loja": nome_loja,
-                        "preco_texto": preco_bruto,
-                        "valor_num": valor_num,
-                        "link": link_item.strip(),
-                    }
+            extrair_ofertas_de_item(item, camisa, ofertas_filtradas)
 
         lista_ordenada = sorted(
             ofertas_filtradas.values(), key=lambda x: x["valor_num"]
