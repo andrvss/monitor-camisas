@@ -38,13 +38,13 @@ CAMISAS = [
         ],
     },
     {
-        "id": "bragantino-iii-25-26",
-        "nome": "Red Bull Bragantino Camisa III 25/26",
-        "busca": "Camisa Red Bull Bragantino III 25/26 Puma",
-        "incluir": ["iii", "3", "third"],
+        "id": "bragantino-third-2026",
+        "nome": "Red Bull Bragantino Third 2026",
+        "busca": "Camisa Red Bull Bragantino Third 2026",
+        "incluir": ["2026", "third", "iii"],
         "excluir": [
             "infantil", "juvenil", "feminina", "baby", "goleiro", "treino",
-            "camisa i ", "camisa ii", "home", "away", "new balance"
+            "camisa i ", "camisa ii", "home", "away", "2025", "25/26", "new balance"
         ],
     },
 ]
@@ -103,6 +103,17 @@ def titulo_valido(titulo, camisa):
     return True
 
 
+def link_valido(url):
+    if not url or not isinstance(url, str):
+        return False
+    u = url.strip()
+    if not (u.startswith("http://") or u.startswith("https://")):
+        return False
+    if "andrvss.github.io" in u:
+        return False
+    return True
+
+
 def buscar_precos():
     if not API_KEY:
         raise RuntimeError("A variável de ambiente SERPER_API_KEY não está definida.")
@@ -137,6 +148,10 @@ def buscar_precos():
             if not imagem_escolhida and item.get("imageUrl"):
                 imagem_escolhida = item.get("imageUrl", "")
 
+            link_item = item.get("link", "")
+            if not link_valido(link_item):
+                continue
+
             loja_original = item.get("source", "")
             loja_lower = loja_original.lower()
 
@@ -153,7 +168,7 @@ def buscar_precos():
                         "loja": nome_loja,
                         "preco_texto": preco_bruto,
                         "valor_num": valor_num,
-                        "link": item.get("link", "#"),
+                        "link": link_item.strip(),
                     }
 
         lista_ordenada = sorted(
