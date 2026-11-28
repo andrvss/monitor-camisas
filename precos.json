@@ -1,48 +1,10 @@
 {
-  "atualizado_em": "28/11/2026 às 18:16",
+  "atualizado_em": "28/11/2026 às 18:29",
   "camisas": [
     {
       "id": "santos-iii",
-      "nome": "Santos Camisa III",
-      "imagem": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcRR3YzmbNwH1FhaOy_ZYk47bpN3jPyyFG3CLA1LlBed-OfZw5l5SPaS3R-hGgpV3CZiqqApb-qDaVft3ZrAsyKeQFW1EkZ6gxhKHkIrEaIW7xQfrNMAGVZh",
-      "melhor_oferta": {
-        "loja": "Umbro Brasil",
-        "preco_texto": "R$ 389,99",
-        "valor_num": 389.99,
-        "link": "https://www.google.com/search?ibp=oshop&q=Camisa+Santos+III+Umbro+masculina&prds=localAnnotatedOfferId:1,catalogid:4050116823115728227,gpcid:2033297237840350709,pvo:2,pvt:hg&gl=br&udm=28&pvorigin=2"
-      },
-      "outras_lojas": [
-        {
-          "loja": "FutFanatics",
-          "preco_texto": "R$ 449,91",
-          "valor_num": 449.91,
-          "link": "https://www.google.com/search?ibp=oshop&q=Camisa+Santos+III+Umbro+masculina&prds=localAnnotatedOfferId:1,catalogid:17774709796470019666,gpcid:1518557501202764325,pvo:2,pvt:hg&gl=br&udm=28&pvorigin=2"
-        }
-      ]
-    },
-    {
-      "id": "mancity-i-25-26",
-      "nome": "Man City Camisa I 25/26",
-      "imagem": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcTDMRnpiQdK7LuFGaQEG__tWQGMD0RYJDexnyuCYGOPlodL_AdRhpjViYuh786MI2HWCRCEfeVIl4OyY_WdIBEsIoZQHqHqWrSiXqH_ZOjIMCFv_5T8PgT1Pg",
-      "melhor_oferta": {
-        "loja": "Netshoes",
-        "preco_texto": "R$ 189,99",
-        "valor_num": 189.99,
-        "link": "https://www.google.com/search?ibp=oshop&q=Camisa+Manchester+City+I+25%2F26+Puma&prds=localAnnotatedOfferId:1,catalogid:12542544862967427028,gpcid:9863689411539737320,pvo:2,pvt:hg&gl=br&udm=28&pvorigin=2"
-      },
-      "outras_lojas": []
-    },
-    {
-      "id": "mancity-ii-25-26",
-      "nome": "Man City Camisa II",
-      "imagem": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcSsfGLIX2ID6D8ixZ3RlYE2O7AYQi9flbgiuGVvjMxAKQpLUZL0QkCLMgw4WoYQFNAcSZDKi_eQ7pbrjDbP22GeXPtu2dHfQUdSOd3yeDqh7ooQFrnRp8De",
-      "melhor_oferta": null,
-      "outras_lojas": []
-    },
-    {
-      "id": "bragantino-third",
-      "nome": "Red Bull Bragantino Third",
-      "imagem": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcRg7Qw4SDMzAx86-NCIpH8GqIM7R1w4qvQERaYQj4mkTe174-SzBqzaq6UZ2YyqxysBbfH4qg9zIq6_H6M4bn_tJb4tF8mec-2BFK-ER4Rzegw46yrkYJkU7A",
+      "nome": "Santos Camisa III 26/27",
+      "imagem": "URL_DA_IMAGEM_OFICIAL_DA_CAMISA",
       "melhor_oferta": null,
       "outras_lojas": []
     }
