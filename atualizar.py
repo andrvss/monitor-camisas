@@ -1,7 +1,7 @@
 import json
 import os
 import re
-from datetime import datetime
+from datetime import datetime, timezone, timedelta
 import requests
 
 API_KEY = os.environ.get("SERPER_API_KEY")
@@ -10,22 +10,30 @@ CAMISAS = [
     {
         "id": "santos-iii-25-26",
         "nome": "Santos Camisa III 25/26",
-        "busca": "Camisa Santos III 25/26 Umbro Masculina",
+        "busca": "Camisa Santos III 25/26 Umbro",
+        "incluir": ["iii", "3", "third", "25/26", "2025", "2026"],
+        "excluir": ["infantil", "juvenil", "feminina", "baby", "goleiro", "treino", "camisa i ", "camisa ii ", "home", "away"],
     },
     {
         "id": "mancity-i-25-26",
         "nome": "Man City Camisa I 25/26",
-        "busca": "Camisa Manchester City I 25/26 Puma Masculina",
+        "busca": "Camisa Manchester City I 25/26 Puma",
+        "incluir": ["city"],
+        "excluir": ["infantil", "juvenil", "feminina", "baby", "goleiro", "treino", "camisa ii", "camisa iii", "away", "third", "24/25"],
     },
     {
         "id": "mancity-ii-25-26",
         "nome": "Man City Camisa II 25/26",
-        "busca": "Camisa Manchester City II 25/26 Puma Masculina",
+        "busca": "Camisa Manchester City II 25/26 Puma",
+        "incluir": ["city"],
+        "excluir": ["infantil", "juvenil", "feminina", "baby", "goleiro", "treino", "camisa i ", "camisa iii", "home", "third", "24/25"],
     },
     {
         "id": "bragantino-iii-25-26",
         "nome": "Red Bull Bragantino Camisa III 25/26",
-        "busca": "Camisa Red Bull Bragantino III 25/26 Puma Masculina",
+        "busca": "Camisa Red Bull Bragantino III 25/26 Puma",
+        "incluir": ["iii", "3", "third"],
+        "excluir": ["infantil", "juvenil", "feminina", "baby", "goleiro", "treino", "camisa i ", "camisa ii", "home", "away", "new balance"],
     },
 ]
 
@@ -36,6 +44,8 @@ LOJAS_ALVO = [
     "magazine luiza",
     "futfanatics",
     "puma",
+    "umbro",
+    "santos store",
 ]
 
 
@@ -47,6 +57,35 @@ def limpar_preco(preco_str):
         return float(numeros)
     except ValueError:
         return 99999.99
+
+
+def normalizar_loja(loja_original):
+    low = loja_original.lower()
+    if "magazine" in low or "magalu" in low:
+        return "Magalu"
+    if "futfanatics" in low:
+        return "FutFanatics"
+    if "netshoes" in low:
+        return "Netshoes"
+    if "centauro" in low:
+        return "Centauro"
+    if "puma" in low:
+        return "PUMA Brasil"
+    if "umbro" in low:
+        return "Umbro Brasil"
+    if "santos" in low:
+        return "Santos Store"
+    return loja_original
+
+
+def titulo_valido(titulo, camisa):
+    t = f" {titulo.lower()} "
+    if any(proibida in t for proibida in camisa.get("excluir", [])):
+        return False
+    obrigatorias = camisa.get("incluir", [])
+    if obrigatorias and not any(req in t for req in obrigatorias):
+        return False
+    return True
 
 
 def buscar_precos():
@@ -65,7 +104,7 @@ def buscar_precos():
             "q": camisa["busca"],
             "gl": "br",
             "hl": "pt-br",
-            "num": 20,
+            "num": 30,
         }
         response = requests.post(url, headers=headers, json=payload, timeout=30)
         response.raise_for_status()
@@ -73,14 +112,23 @@ def buscar_precos():
 
         shopping_items = dados.get("shopping", [])
         ofertas_filtradas = {}
+        imagem_escolhida = ""
 
         for item in shopping_items:
+            titulo = item.get("title", "")
+            if not titulo_valido(titulo, camisa):
+                continue
+
+            if not imagem_escolhida and item.get("imageUrl"):
+                imagem_escolhida = item.get("imageUrl", "")
+
             loja_original = item.get("source", "")
             loja_lower = loja_original.lower()
 
             if any(alvo in loja_lower for alvo in LOJAS_ALVO):
-                nome_loja = "Magalu" if "magazine" in loja_lower else loja_original
-                valor_num = limpar_preco(item.get("price", ""))
+                nome_loja = normalizar_loja(loja_original)
+                preco_bruto = item.get("price", "").replace("agora", "").strip()
+                valor_num = limpar_preco(preco_bruto)
 
                 if (
                     nome_loja not in ofertas_filtradas
@@ -88,7 +136,7 @@ def buscar_precos():
                 ):
                     ofertas_filtradas[nome_loja] = {
                         "loja": nome_loja,
-                        "preco_texto": item.get("price", ""),
+                        "preco_texto": preco_bruto,
                         "valor_num": valor_num,
                         "link": item.get("link", "#"),
                     }
@@ -96,22 +144,22 @@ def buscar_precos():
         lista_ordenada = sorted(
             ofertas_filtradas.values(), key=lambda x: x["valor_num"]
         )
-        imagem_url = (
-            shopping_items[0].get("imageUrl", "") if shopping_items else ""
-        )
 
         resultados_finais.append(
             {
                 "id": camisa["id"],
                 "nome": camisa["nome"],
-                "imagem": imagem_url,
+                "imagem": imagem_escolhida,
                 "melhor_oferta": lista_ordenada[0] if lista_ordenada else None,
                 "outras_lojas": lista_ordenada[1:] if len(lista_ordenada) > 1 else [],
             }
         )
 
+    fuso_br = timezone(timedelta(hours=-3))
+    agora_br = datetime.now(fuso_br)
+
     saida = {
-        "atualizado_em": datetime.now().strftime("%d/%m/%Y às %H:%M"),
+        "atualizado_em": agora_br.strftime("%d/%m/%Y às %H:%M"),
         "camisas": resultados_finais,
     }
 
