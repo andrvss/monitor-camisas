@@ -11,29 +11,41 @@ CAMISAS = [
         "id": "santos-iii-25-26",
         "nome": "Santos Camisa III 25/26",
         "busca": "Camisa Santos III 25/26 Umbro",
-        "incluir": ["iii", "3", "third", "25/26", "2025", "2026"],
-        "excluir": ["infantil", "juvenil", "feminina", "baby", "goleiro", "treino", "camisa i ", "camisa ii ", "home", "away"],
+        "incluir": ["iii", "3", "third", "preta", "preto"],
+        "excluir": [
+            "infantil", "juvenil", "feminina", "baby", "goleiro", "treino",
+            "camisa i ", "camisa ii", "of.1", "of. 1", "oficial 1", "branca"
+        ],
     },
     {
         "id": "mancity-i-25-26",
         "nome": "Man City Camisa I 25/26",
         "busca": "Camisa Manchester City I 25/26 Puma",
         "incluir": ["city"],
-        "excluir": ["infantil", "juvenil", "feminina", "baby", "goleiro", "treino", "camisa ii", "camisa iii", "away", "third", "24/25"],
+        "excluir": [
+            "infantil", "juvenil", "feminina", "baby", "goleiro", "treino",
+            "camisa ii", "camisa iii", "away", "third", "24/25"
+        ],
     },
     {
         "id": "mancity-ii-25-26",
         "nome": "Man City Camisa II 25/26",
         "busca": "Camisa Manchester City II 25/26 Puma",
         "incluir": ["city"],
-        "excluir": ["infantil", "juvenil", "feminina", "baby", "goleiro", "treino", "camisa i ", "camisa iii", "home", "third", "24/25"],
+        "excluir": [
+            "infantil", "juvenil", "feminina", "baby", "goleiro", "treino",
+            "camisa i ", "camisa iii", "home", "third", "24/25"
+        ],
     },
     {
         "id": "bragantino-iii-25-26",
         "nome": "Red Bull Bragantino Camisa III 25/26",
         "busca": "Camisa Red Bull Bragantino III 25/26 Puma",
         "incluir": ["iii", "3", "third"],
-        "excluir": ["infantil", "juvenil", "feminina", "baby", "goleiro", "treino", "camisa i ", "camisa ii", "home", "away", "new balance"],
+        "excluir": [
+            "infantil", "juvenil", "feminina", "baby", "goleiro", "treino",
+            "camisa i ", "camisa ii", "home", "away", "new balance"
+        ],
     },
 ]
 
@@ -46,6 +58,7 @@ LOJAS_ALVO = [
     "puma",
     "umbro",
     "santos store",
+    "amazon",
 ]
 
 
@@ -61,6 +74,8 @@ def limpar_preco(preco_str):
 
 def normalizar_loja(loja_original):
     low = loja_original.lower()
+    if "amazon" in low:
+        return "Amazon.com.br"
     if "magazine" in low or "magalu" in low:
         return "Magalu"
     if "futfanatics" in low:
@@ -104,7 +119,7 @@ def buscar_precos():
             "q": camisa["busca"],
             "gl": "br",
             "hl": "pt-br",
-            "num": 30,
+            "num": 40,
         }
         response = requests.post(url, headers=headers, json=payload, timeout=30)
         response.raise_for_status()
