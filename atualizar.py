@@ -8,13 +8,14 @@ API_KEY = os.environ.get("SERPER_API_KEY")
 
 CAMISAS = [
     {
-        "id": "santos-iii-25-26",
-        "nome": "Santos Camisa III 25/26",
-        "busca": "Camisa Santos III 25/26 Umbro",
+        "id": "santos-iii",
+        "nome": "Santos Camisa III",
+        "busca": "Camisa Santos III Umbro",
         "incluir": ["iii", "3", "third", "preta", "preto"],
         "excluir": [
             "infantil", "juvenil", "feminina", "baby", "goleiro", "treino",
-            "camisa i ", "camisa ii", "of.1", "of. 1", "oficial 1", "branca"
+            "camisa i ", "camisa ii", "of.1", "of. 1", "oficial 1", "branca",
+            "2023", "2024", "23/24", "24/25"
         ],
     },
     {
@@ -24,27 +25,27 @@ CAMISAS = [
         "incluir": ["city"],
         "excluir": [
             "infantil", "juvenil", "feminina", "baby", "goleiro", "treino",
-            "camisa ii", "camisa iii", "away", "third", "24/25"
+            "camisa ii", "camisa iii", "away", "third", "24/25", "23/24"
         ],
     },
     {
         "id": "mancity-ii-25-26",
         "nome": "Man City Camisa II 25/26",
-        "busca": "Camisa Manchester City II 25/26 Puma",
+        "busca": "Camisa Manchester City II 25/26 Away Puma",
         "incluir": ["city"],
         "excluir": [
             "infantil", "juvenil", "feminina", "baby", "goleiro", "treino",
-            "camisa i ", "camisa iii", "home", "third", "24/25"
+            "camisa i ", "camisa iii", "home", "third", "24/25", "23/24"
         ],
     },
     {
-        "id": "bragantino-third-2026",
-        "nome": "Red Bull Bragantino Third 2026",
-        "busca": "Camisa Red Bull Bragantino Third 2026",
-        "incluir": ["2026", "third", "iii"],
+        "id": "bragantino-third",
+        "nome": "Red Bull Bragantino Third",
+        "busca": "Camisa Red Bull Bragantino III Puma",
+        "incluir": ["iii", "3", "third"],
         "excluir": [
             "infantil", "juvenil", "feminina", "baby", "goleiro", "treino",
-            "camisa i ", "camisa ii", "home", "away", "2025", "25/26", "new balance"
+            "camisa i ", "camisa ii", "home", "away", "2025", "24/25", "new balance"
         ],
     },
 ]
@@ -58,7 +59,11 @@ LOJAS_ALVO = [
     "puma",
     "umbro",
     "santos store",
+    "red bull",
     "amazon",
+    "dafiti",
+    "decathlon",
+    "mercado livre",
 ]
 
 
@@ -90,6 +95,14 @@ def normalizar_loja(loja_original):
         return "Umbro Brasil"
     if "santos" in low:
         return "Santos Store"
+    if "red bull" in low:
+        return "Red Bull Shop"
+    if "dafiti" in low:
+        return "Dafiti"
+    if "decathlon" in low:
+        return "Decathlon"
+    if "mercado livre" in low:
+        return "Mercado Livre"
     return loja_original
 
 
@@ -130,7 +143,7 @@ def buscar_precos():
             "q": camisa["busca"],
             "gl": "br",
             "hl": "pt-br",
-            "num": 40,
+            "num": 60,
         }
         response = requests.post(url, headers=headers, json=payload, timeout=30)
         response.raise_for_status()
@@ -159,6 +172,9 @@ def buscar_precos():
                 nome_loja = normalizar_loja(loja_original)
                 preco_bruto = item.get("price", "").replace("agora", "").strip()
                 valor_num = limpar_preco(preco_bruto)
+
+                if valor_num >= 99999.99:
+                    continue
 
                 if (
                     nome_loja not in ofertas_filtradas
