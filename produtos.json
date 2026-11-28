@@ -1,0 +1,25 @@
+[
+  {
+    "id": "santos-iii",
+    "nome": "Santos Camisa III 26/27",
+    "imagem": "URL_DA_IMAGEM_OFICIAL_DA_CAMISA",
+    "lojas": [
+      {
+        "loja": "FutFanatics",
+        "url": "https://www.futfanatics.com.br/camisa-umbro-santos-iii-2026"
+      },
+      {
+        "loja": "Centauro",
+        "url": "https://www.centauro.com.br/camisa-do-santos-iii-26-27-umbro-masculina-..."
+      },
+      {
+        "loja": "Netshoes",
+        "url": "https://www.netshoes.com.br/p/camisa-santos-iii-2627-..."
+      },
+      {
+        "loja": "Santos Store",
+        "url": "https://www.santosstore.com.br/..."
+      }
+    ]
+  }
+]
