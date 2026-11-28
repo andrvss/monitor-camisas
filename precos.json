@@ -1,52 +1,46 @@
 {
-  "atualizado_em": "Aguardando primeira execução no GitHub Actions",
+  "atualizado_em": "28/11/2026 às 19:55",
   "camisas": [
     {
       "id": "santos-iii-25-26",
       "nome": "Santos Camisa III 25/26",
-      "imagem": "",
-      "melhor_oferta": {
-        "loja": "FutFanatics",
-        "preco_texto": "R$ 249,90",
-        "valor_num": 249.9,
-        "link": "#"
-      },
-      "outras_lojas": [
-        {
-          "loja": "Netshoes",
-          "preco_texto": "R$ 269,99",
-          "valor_num": 269.99,
-          "link": "#"
-        },
-        {
-          "loja": "Centauro",
-          "preco_texto": "R$ 279,90",
-          "valor_num": 279.9,
-          "link": "#"
-        }
-      ]
+      "imagem": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcTQQA5L_2tIVxLHrOOQcNSRaoMg3PJZfL8bBqSz9yHRNE0M-YL4_uWjYiaVT-Q_mGkyTZJ7J3oXZhyQziIF8R11hNZ789mSOEvgoolKff90M4SzO7aMBm9rzA",
+      "melhor_oferta": null,
+      "outras_lojas": []
     },
     {
       "id": "mancity-i-25-26",
       "nome": "Man City Camisa I 25/26",
-      "imagem": "",
+      "imagem": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcRisDJmwn0wv0CUjE9jsnY8slosIYhB1wnXNr33ADGUqEaYBjYBt8GNcgpIRdFH7LzN0CdXYuu2KYJ7RXboyB5Ai1UyUYl_arJ7I8miIIaHt-eWF87DRGW_pA",
       "melhor_oferta": {
-        "loja": "Puma",
-        "preco_texto": "R$ 349,90",
-        "valor_num": 349.9,
-        "link": "#"
+        "loja": "Seller-5402-FutFanatics",
+        "preco_texto": "R$ 209,90 agora",
+        "valor_num": 209.9,
+        "link": "https://www.google.com/search?ibp=oshop&q=Camisa+Manchester+City+I+25%2F26+Puma+Masculina&prds=localAnnotatedOfferId:1,catalogid:9633196480600930571,gpcid:645259466916195412,pvo:2,pvt:hg&gl=br&udm=28&pvorigin=2"
       },
       "outras_lojas": [
         {
-          "loja": "Netshoes",
-          "preco_texto": "R$ 369,90",
-          "valor_num": 369.9,
-          "link": "#"
+          "loja": "PUMA Brasil",
+          "preco_texto": "R$ 229,99",
+          "valor_num": 229.99,
+          "link": "https://www.google.com/search?ibp=oshop&q=Camisa+Manchester+City+I+25%2F26+Puma+Masculina&prds=localAnnotatedOfferId:1,catalogid:4314538401842192355,gpcid:15725659387040974915,pvo:2,pvt:hg&gl=br&udm=28&pvorigin=2"
         },
         {
-          "loja": "Centauro",
-          "preco_texto": "R$ 379,90",
-          "valor_num": 379.9,
+          "loja": "netshoes.com.br",
+          "preco_texto": "R$ 242,99",
+          "valor_num": 242.99,
+          "link": "https://www.google.com/search?ibp=oshop&q=Camisa+Manchester+City+I+25%2F26+Puma+Masculina&prds=localAnnotatedOfferId:1,catalogid:6189953209032514074,gpcid:4545677977065544342,pvo:2,pvt:hg&gl=br&udm=28&pvorigin=2"
+        },
+        {
+          "loja": "Centauro.com.br",
+          "preco_texto": "R$ 284,90",
+          "valor_num": 284.9,
+          "link": "https://www.google.com/search?ibp=oshop&q=Camisa+Manchester+City+I+25%2F26+Puma+Masculina&prds=localAnnotatedOfferId:1,catalogid:4186453314385493612,gpcid:6937081149305977088,pvo:2,pvt:hg&gl=br&udm=28&pvorigin=2"
+        },
+        {
+          "loja": "Magalu",
+          "preco_texto": "R$ 339,90 agora",
+          "valor_num": 339.9,
           "link": "#"
         }
       ]
@@ -54,49 +48,49 @@
     {
       "id": "mancity-ii-25-26",
       "nome": "Man City Camisa II 25/26",
-      "imagem": "",
+      "imagem": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcS-Z5DQgFj_3mfTn14PmmdCCxnWZOedthpcyPTaWo7B7R9aItU2G8B57EF9QgIEg6TGldX2OrfKlbv9-EGksJ1vAGhjB3wAbrxJ5nRTdjCY7lr1SmhRAnXH",
       "melhor_oferta": {
-        "loja": "Centauro",
-        "preco_texto": "R$ 339,90",
-        "valor_num": 339.9,
-        "link": "#"
+        "loja": "Centauro.com.br",
+        "preco_texto": "R$ 169,90",
+        "valor_num": 169.9,
+        "link": "https://www.google.com/search?ibp=oshop&q=Camisa+Manchester+City+II+25%2F26+Puma+Masculina&prds=localAnnotatedOfferId:1,catalogid:16643842416316065298,gpcid:4599954163151881281,pvo:2,pvt:hg&gl=br&udm=28&pvorigin=2"
       },
       "outras_lojas": [
         {
-          "loja": "Puma",
-          "preco_texto": "R$ 349,90",
-          "valor_num": 349.9,
-          "link": "#"
+          "loja": "Seller-5402-FutFanatics",
+          "preco_texto": "R$ 209,90 agora",
+          "valor_num": 209.9,
+          "link": "https://www.google.com/search?ibp=oshop&q=Camisa+Manchester+City+II+25%2F26+Puma+Masculina&prds=localAnnotatedOfferId:1,catalogid:6427136691934655818,gpcid:645259466916195412,pvo:2,pvt:hg&gl=br&udm=28&pvorigin=2"
         },
         {
-          "loja": "Magalu",
-          "preco_texto": "R$ 359,90",
-          "valor_num": 359.9,
-          "link": "#"
+          "loja": "PUMA Brasil",
+          "preco_texto": "R$ 229,99",
+          "valor_num": 229.99,
+          "link": "https://www.google.com/search?ibp=oshop&q=Camisa+Manchester+City+II+25%2F26+Puma+Masculina&prds=localAnnotatedOfferId:1,catalogid:10710687920817364210,gpcid:8126960726917532430,pvo:2,pvt:hg&gl=br&udm=28&pvorigin=2"
         }
       ]
     },
     {
       "id": "bragantino-iii-25-26",
       "nome": "Red Bull Bragantino Camisa III 25/26",
-      "imagem": "",
+      "imagem": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcRsPcgdMqCvEB96vMSTQC8VApGHGfDTxJfdtS1MNOA9SHa4qL1E98B4gxnDm4343ZwU47K05z3QW5WrhP-jEh1ltEGugv-eGwTxNl6AikKQ0doU00TDIwMuIA",
       "melhor_oferta": {
         "loja": "FutFanatics",
-        "preco_texto": "R$ 279,90",
-        "valor_num": 279.9,
-        "link": "#"
+        "preco_texto": "R$ 170,91",
+        "valor_num": 170.91,
+        "link": "https://www.google.com/search?ibp=oshop&q=Camisa+Red+Bull+Bragantino+III+25%2F26+Puma+Masculina&prds=localAnnotatedOfferId:1,catalogid:7798417490391246389,gpcid:11272094430996783796,pvo:2,pvt:hg&gl=br&udm=28&pvorigin=2"
       },
       "outras_lojas": [
         {
-          "loja": "Puma",
-          "preco_texto": "R$ 299,90",
-          "valor_num": 299.9,
-          "link": "#"
+          "loja": "PUMA Brasil",
+          "preco_texto": "R$ 229,99",
+          "valor_num": 229.99,
+          "link": "https://www.google.com/search?ibp=oshop&q=Camisa+Red+Bull+Bragantino+III+25%2F26+Puma+Masculina&prds=localAnnotatedOfferId:1,catalogid:7762340794324826097,gpcid:15685820439056239101,pvo:2,pvt:hg&gl=br&udm=28&pvorigin=2"
         },
         {
-          "loja": "Netshoes",
-          "preco_texto": "R$ 319,90",
-          "valor_num": 319.9,
+          "loja": "Centauro.com.br",
+          "preco_texto": "R$ 299,87",
+          "valor_num": 299.87,
           "link": "#"
         }
       ]
