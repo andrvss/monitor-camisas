@@ -10,43 +10,56 @@ CAMISAS = [
     {
         "id": "santos-iii",
         "nome": "Santos Camisa III",
-        "busca": "Camisa Santos III 26/27 Umbro",
+        "busca": "Camisa Santos III Umbro masculina",
         "incluir": ["iii", "3", "third", "preta", "preto"],
         "excluir": [
             "infantil", "juvenil", "feminina", "baby", "goleiro", "treino",
-            "camisa i ", "camisa ii", "of.1", "of. 1", "oficial 1", "branca"
+            "pré-jogo", "pre-jogo", "aquecimento", "camisa i ", "camisa ii",
+            "of.1", "of. 1", "oficial 1", "branca"
         ],
     },
     {
         "id": "mancity-i-25-26",
         "nome": "Man City Camisa I 25/26",
-        "busca": "Camisa Manchester City I 25/26 Puma",
+        "busca": "Camisa Manchester City I 25/26 Puma masculina",
         "incluir": ["city"],
         "excluir": [
             "infantil", "juvenil", "feminina", "baby", "goleiro", "treino",
-            "camisa ii", "camisa iii", "away", "third", "24/25", "26/27"
+            "pré-jogo", "pre-jogo", "aquecimento", "camisa ii", "camisa iii",
+            "away", "third", "24/25", "26/27"
         ],
     },
     {
         "id": "mancity-ii-26-27",
         "nome": "Man City Camisa II 26/27",
-        "busca": "Camisa Manchester City Away 26/27 Puma",
-        "incluir": ["city", "away", "ii", "2"],
+        "busca": "Camisa Manchester City Away 26/27 Puma masculina",
+        "incluir": ["away", "ii", "2"],
         "excluir": [
             "infantil", "juvenil", "feminina", "baby", "goleiro", "treino",
-            "camisa i ", "home", "third", "24/25", "25/26"
+            "pré-jogo", "pre-jogo", "aquecimento", "camisa i ", "home",
+            "third", "24/25", "25/26", "amarelo", "amarela"
         ],
     },
     {
         "id": "bragantino-third",
         "nome": "Red Bull Bragantino Third",
-        "busca": "Camisa Red Bull Bragantino III 2026 Puma",
+        "busca": "Camisa Red Bull Bragantino III Puma masculina",
         "incluir": ["iii", "3", "third"],
         "excluir": [
             "infantil", "juvenil", "feminina", "baby", "goleiro", "treino",
-            "camisa i ", "camisa ii", "home", "away", "2025", "24/25", "new balance"
+            "pré-jogo", "pre-jogo", "aquecimento", "camisa i ", "camisa ii",
+            "home", "away", "2025", "24/25", "new balance"
         ],
     },
+]
+
+LOJAS_BUSCA = [
+    ("Amazon.com.br", "amazon.com.br"),
+    ("FutFanatics", "futfanatics.com.br"),
+    ("Centauro", "centauro.com.br"),
+    ("Netshoes", "netshoes.com.br"),
+    ("PUMA Brasil", "br.puma.com"),
+    ("Magalu", "magazineluiza.com.br"),
 ]
 
 LOJAS_ALVO = [
@@ -69,11 +82,22 @@ LOJAS_ALVO = [
 def limpar_preco(preco_str):
     if not preco_str:
         return 99999.99
-    numeros = re.sub(r"[^\d,]", "", str(preco_str)).replace(",", ".")
+    match = re.search(r"R\$\s*([\d\.]+,\d{2})", str(preco_str))
+    if match:
+        bruto = match.group(1).replace(".", "").replace(",", ".")
+    else:
+        numeros = re.sub(r"[^\d,]", "", str(preco_str)).replace(",", ".")
+        bruto = numeros
     try:
-        return float(numeros)
+        val = float(bruto)
+        return val if val > 10 else 99999.99
     except ValueError:
         return 99999.99
+
+
+def formatar_reais(valor_num):
+    s = f"{valor_num:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+    return f"R$ {s}"
 
 
 def normalizar_loja(loja_original):
@@ -126,58 +150,16 @@ def link_valido(url):
     return True
 
 
-def extrair_ofertas_de_item(item, camisa, ofertas_filtradas):
-    loja_original = item.get("source", "")
-    loja_lower = loja_original.lower()
-    link_item = item.get("link", "")
-
-    if link_valido(link_item) and any(alvo in loja_lower for alvo in LOJAS_ALVO):
-        nome_loja = normalizar_loja(loja_original)
-        preco_bruto = item.get("price", "").replace("agora", "").strip()
-        valor_num = limpar_preco(preco_bruto)
-
-        if 0 < valor_num < 99999.99:
-            if (
-                nome_loja not in ofertas_filtradas
-                or valor_num < ofertas_filtradas[nome_loja]["valor_num"]
-            ):
-                ofertas_filtradas[nome_loja] = {
-                    "loja": nome_loja,
-                    "preco_texto": preco_bruto if "R$" in preco_bruto else f"R$ {preco_bruto}",
-                    "valor_num": valor_num,
-                    "link": link_item.strip(),
-                }
-
-    # Extrai sub-ofertas / vendedores secundários quando presentes no payload do Serper
-    for chave_lista in ["stores", "offers", "sellers", "shopping_results", "variants"]:
-        sub_lista = item.get(chave_lista)
-        if isinstance(sub_lista, list):
-            for sub in sub_lista:
-                if not isinstance(sub, dict):
-                    continue
-                sub_titulo = sub.get("title") or item.get("title", "")
-                if not titulo_valido(sub_titulo, camisa):
-                    continue
-                sub_loja = sub.get("source") or sub.get("store") or sub.get("seller") or ""
-                sub_loja_low = sub_loja.lower()
-                sub_link = sub.get("link") or link_item
-                if not link_valido(sub_link):
-                    continue
-                if any(alvo in sub_loja_low for alvo in LOJAS_ALVO):
-                    nome_sub = normalizar_loja(sub_loja)
-                    preco_raw = str(sub.get("price") or sub.get("extracted_price") or "").replace("agora", "").strip()
-                    val_sub = limpar_preco(preco_raw)
-                    if 0 < val_sub < 99999.99:
-                        if (
-                            nome_sub not in ofertas_filtradas
-                            or val_sub < ofertas_filtradas[nome_sub]["valor_num"]
-                        ):
-                            ofertas_filtradas[nome_sub] = {
-                                "loja": nome_sub,
-                                "preco_texto": preco_raw if "R$" in preco_raw else f"R$ {preco_raw}",
-                                "valor_num": val_sub,
-                                "link": sub_link.strip(),
-                            }
+def registrar_oferta(ofertas_filtradas, nome_loja, valor_num, link_item):
+    if not link_valido(link_item) or not (20 < valor_num < 5000):
+        return
+    if nome_loja not in ofertas_filtradas or valor_num < ofertas_filtradas[nome_loja]["valor_num"]:
+        ofertas_filtradas[nome_loja] = {
+            "loja": nome_loja,
+            "preco_texto": formatar_reais(valor_num),
+            "valor_num": round(valor_num, 2),
+            "link": link_item.strip(),
+        }
 
 
 def buscar_precos():
@@ -185,36 +167,62 @@ def buscar_precos():
         raise RuntimeError("A variável de ambiente SERPER_API_KEY não está definida.")
 
     resultados_finais = []
-    url = "https://google.serper.dev/shopping"
     headers = {
         "X-API-KEY": API_KEY,
         "Content-Type": "application/json",
     }
 
     for camisa in CAMISAS:
-        payload = {
-            "q": camisa["busca"],
-            "gl": "br",
-            "hl": "pt-br",
-            "num": 80,
-        }
-        response = requests.post(url, headers=headers, json=payload, timeout=30)
-        response.raise_for_status()
-        dados = response.json()
-
-        shopping_items = dados.get("shopping", [])
         ofertas_filtradas = {}
         imagem_escolhida = ""
 
-        for item in shopping_items:
+        # 1. Busca principal no Google Shopping
+        resp_shop = requests.post(
+            "https://google.serper.dev/shopping",
+            headers=headers,
+            json={"q": camisa["busca"], "gl": "br", "hl": "pt-br", "num": 60},
+            timeout=30,
+        )
+        resp_shop.raise_for_status()
+        dados_shop = resp_shop.json()
+
+        for item in dados_shop.get("shopping", []):
             titulo = item.get("title", "")
             if not titulo_valido(titulo, camisa):
                 continue
-
             if not imagem_escolhida and item.get("imageUrl"):
                 imagem_escolhida = item.get("imageUrl", "")
 
-            extrair_ofertas_de_item(item, camisa, ofertas_filtradas)
+            loja_original = item.get("source", "")
+            if any(alvo in loja_original.lower() for alvo in LOJAS_ALVO):
+                nome_loja = normalizar_loja(loja_original)
+                valor_num = limpar_preco(item.get("price", ""))
+                registrar_oferta(ofertas_filtradas, nome_loja, valor_num, item.get("link", ""))
+
+        # 2. Busca direcionada por loja no Serper Web para capturar preços reais de cada varejista
+        for nome_exibicao, dominio in LOJAS_BUSCA:
+            consulta_loja = f'{camisa["busca"]} site:{dominio}'
+            try:
+                resp_web = requests.post(
+                    "https://google.serper.dev/search",
+                    headers=headers,
+                    json={"q": consulta_loja, "gl": "br", "hl": "pt-br", "num": 10},
+                    timeout=25,
+                )
+                if resp_web.status_code != 200:
+                    continue
+                dados_web = resp_web.json()
+                for res in dados_web.get("organic", []):
+                    titulo_w = res.get("title", "")
+                    snippet_w = res.get("snippet", "")
+                    texto_completo = f"{titulo_w} {snippet_w}"
+                    if not titulo_valido(texto_completo, camisa):
+                        continue
+                    valor_w = limpar_preco(texto_completo)
+                    if valor_w < 99999.99:
+                        registrar_oferta(ofertas_filtradas, nome_exibicao, valor_w, res.get("link", ""))
+            except requests.RequestException:
+                continue
 
         lista_ordenada = sorted(
             ofertas_filtradas.values(), key=lambda x: x["valor_num"]
