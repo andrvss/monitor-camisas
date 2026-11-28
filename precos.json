@@ -1,29 +1,22 @@
 {
-  "atualizado_em": "28/11/2026 às 17:21",
+  "atualizado_em": "28/11/2026 às 17:30",
   "camisas": [
     {
       "id": "santos-iii-25-26",
       "nome": "Santos Camisa III 25/26",
       "imagem": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcRe96ZSNlPGejYPHPqlvEGjGHjXsoRY1C2sGq-zTR5DD6XtLyhksnmtoCYIL2kyQf8IYl2U1v29FQ2JAH1FCFAT3ikKKCM1qQ",
       "melhor_oferta": {
-        "loja": "Santos Store",
-        "preco_texto": "R$ 379,99",
-        "valor_num": 379.99,
-        "link": "#"
+        "loja": "Umbro Brasil",
+        "preco_texto": "R$ 389,99",
+        "valor_num": 389.99,
+        "link": "https://www.google.com/search?ibp=oshop&q=Camisa+Santos+III+25%2F26+Umbro&prds=localAnnotatedOfferId:1,catalogid:4050116823115728227,gpcid:2033297237840350709,pvo:2,pvt:hg&gl=br&udm=28&pvorigin=2"
       },
-      "outras_lojas": [
-        {
-          "loja": "Umbro Brasil",
-          "preco_texto": "R$ 389,99",
-          "valor_num": 389.99,
-          "link": "https://www.google.com/search?ibp=oshop&q=Camisa+Santos+III+25%2F26+Umbro&prds=localAnnotatedOfferId:1,catalogid:4050116823115728227,gpcid:2033297237840350709,pvo:2,pvt:hg&gl=br&udm=28&pvorigin=2"
-        }
-      ]
+      "outras_lojas": []
     },
     {
       "id": "mancity-i-25-26",
       "nome": "Man City Camisa I 25/26",
-      "imagem": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQJWTesRe_J3UYEBhC6dOXZUgDOCQayhaVE3TRbfgG2RgGcvBJmwiAaTxIyZ02TNKtPFs9NSKeoUw0TlsvsTiVHRzD7jZoutJ59DsEdB3PxRARWp4BA9Od2Iw",
+      "imagem": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcRisDJmwn0wv0CUjE9jsnY8slosIYhB1wnXNr33ADGUqEaYBjYBt8GNcgpIRdFH7LzN0CdXYuu2KYJ7RXboyB5Ai1UyUYl_arJ7I8miIIaHt-eWF87DRGW_pA",
       "melhor_oferta": {
         "loja": "Netshoes",
         "preco_texto": "R$ 189,99",
@@ -42,34 +35,21 @@
     {
       "id": "mancity-ii-25-26",
       "nome": "Man City Camisa II 25/26",
-      "imagem": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcSsfGLIX2ID6D8ixZ3RlYE2O7AYQi9flbgiuGVvjMxAKQpLUZL0QkCLMgw4WoYQFNAcSZDKi_eQ7pbrjDbP22GeXPtu2dHfQUdSOd3yeDqh7ooQFrnRp8De",
+      "imagem": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQEI4vrT5l-bVCaDNsuBC_ZULz-PYvmHo9Pis1gZDmBCyi4pRzedyuq3G4wucTqRE4ebRd99PyzfpLdf4A33WGiLkTOgdWGULAERDWEqyFRXHJ26LKnRBXI",
       "melhor_oferta": null,
       "outras_lojas": []
     },
     {
-      "id": "bragantino-iii-25-26",
-      "nome": "Red Bull Bragantino Camisa III 25/26",
-      "imagem": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcTqIKOaY4AhjQMwXa5HujsMyjzNtBaQoD3V2YHH1krndIPCMNrmYvS59TTUvBsRvbW5ger9pZOfkLFlolxvrOxQIS5-2iSXrjM0npEneAHM1iTzlBDEQq9LMg",
+      "id": "bragantino-third-2026",
+      "nome": "Red Bull Bragantino Third 2026",
+      "imagem": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcSTfdjWGo-qRhX2MdVY_MLg5JLZLGlSybkrvPVj3MXC8fTuy67nSa_ySSz6C9oJTGxlChNLP8hxvZ0uFvgR3TGBggXoPSU7J_3fTQmaS-mZDx5cn_h08EgSpw",
       "melhor_oferta": {
-        "loja": "FutFanatics",
-        "preco_texto": "R$ 251,91",
-        "valor_num": 251.91,
-        "link": "https://www.google.com/search?ibp=oshop&q=Camisa+Red+Bull+Bragantino+III+25%2F26+Puma&prds=localAnnotatedOfferId:1,catalogid:17468824463243786307,gpcid:14648045346674123258,pvo:2,pvt:hg&gl=br&udm=28&pvorigin=2"
+        "loja": "PUMA Brasil",
+        "preco_texto": "R$ 429,99",
+        "valor_num": 429.99,
+        "link": "https://www.google.com/search?ibp=oshop&q=Camisa+Red+Bull+Bragantino+Third+2026&prds=localAnnotatedOfferId:1,catalogid:632457436986604036,gpcid:11936796999938755091,pvo:2,pvt:hg&gl=br&udm=28&pvorigin=2"
       },
-      "outras_lojas": [
-        {
-          "loja": "Amazon.com.br",
-          "preco_texto": "R$ 275,40",
-          "valor_num": 275.4,
-          "link": "https://www.google.com/search?ibp=oshop&q=Camisa+Red+Bull+Bragantino+III+25%2F26+Puma&prds=localAnnotatedOfferId:1,catalogid:16405615867192162306,gpcid:15266662213550105665,pvo:2,pvt:hg&gl=br&udm=28&pvorigin=2"
-        },
-        {
-          "loja": "PUMA Brasil",
-          "preco_texto": "R$ 429,99",
-          "valor_num": 429.99,
-          "link": "https://www.google.com/search?ibp=oshop&q=Camisa+Red+Bull+Bragantino+III+25%2F26+Puma&prds=localAnnotatedOfferId:1,catalogid:3804088688544274135,gpcid:11936796999938755091,pvo:2,pvt:hg&gl=br&udm=28&pvorigin=2"
-        }
-      ]
+      "outras_lojas": []
     }
   ]
 }
