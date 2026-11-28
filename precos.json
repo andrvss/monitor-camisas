@@ -1,0 +1,105 @@
+{
+  "atualizado_em": "Aguardando primeira execução no GitHub Actions",
+  "camisas": [
+    {
+      "id": "santos-iii-25-26",
+      "nome": "Santos Camisa III 25/26",
+      "imagem": "",
+      "melhor_oferta": {
+        "loja": "FutFanatics",
+        "preco_texto": "R$ 249,90",
+        "valor_num": 249.9,
+        "link": "#"
+      },
+      "outras_lojas": [
+        {
+          "loja": "Netshoes",
+          "preco_texto": "R$ 269,99",
+          "valor_num": 269.99,
+          "link": "#"
+        },
+        {
+          "loja": "Centauro",
+          "preco_texto": "R$ 279,90",
+          "valor_num": 279.9,
+          "link": "#"
+        }
+      ]
+    },
+    {
+      "id": "mancity-i-25-26",
+      "nome": "Man City Camisa I 25/26",
+      "imagem": "",
+      "melhor_oferta": {
+        "loja": "Puma",
+        "preco_texto": "R$ 349,90",
+        "valor_num": 349.9,
+        "link": "#"
+      },
+      "outras_lojas": [
+        {
+          "loja": "Netshoes",
+          "preco_texto": "R$ 369,90",
+          "valor_num": 369.9,
+          "link": "#"
+        },
+        {
+          "loja": "Centauro",
+          "preco_texto": "R$ 379,90",
+          "valor_num": 379.9,
+          "link": "#"
+        }
+      ]
+    },
+    {
+      "id": "mancity-ii-25-26",
+      "nome": "Man City Camisa II 25/26",
+      "imagem": "",
+      "melhor_oferta": {
+        "loja": "Centauro",
+        "preco_texto": "R$ 339,90",
+        "valor_num": 339.9,
+        "link": "#"
+      },
+      "outras_lojas": [
+        {
+          "loja": "Puma",
+          "preco_texto": "R$ 349,90",
+          "valor_num": 349.9,
+          "link": "#"
+        },
+        {
+          "loja": "Magalu",
+          "preco_texto": "R$ 359,90",
+          "valor_num": 359.9,
+          "link": "#"
+        }
+      ]
+    },
+    {
+      "id": "bragantino-iii-25-26",
+      "nome": "Red Bull Bragantino Camisa III 25/26",
+      "imagem": "",
+      "melhor_oferta": {
+        "loja": "FutFanatics",
+        "preco_texto": "R$ 279,90",
+        "valor_num": 279.9,
+        "link": "#"
+      },
+      "outras_lojas": [
+        {
+          "loja": "Puma",
+          "preco_texto": "R$ 299,90",
+          "valor_num": 299.9,
+          "link": "#"
+        },
+        {
+          "loja": "Netshoes",
+          "preco_texto": "R$ 319,90",
+          "valor_num": 319.9,
+          "link": "#"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monitor de Preços — Camisas</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --green: #10b981;
+      --green-bg: rgba(16, 185, 129, 0.15);
+      --border: #334155;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 20px;
+    }
+
+    header {
+      max-width: 1200px;
+      margin: 0 auto 24px auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+    }
+
+    h1 {
+      font-size: 1.4rem;
+      margin: 0;
+    }
+
+    .update-time {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin: 0 0 14px 0;
+    }
+
+    .best-deal {
+      background: var(--green-bg);
+      border: 1px solid var(--green);
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 14px;
+      text-decoration: none;
+      display: block;
+    }
+
+    .best-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .best-price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-top: 4px;
+      gap: 8px;
+    }
+
+    .best-price {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .best-store {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--green);
+      background: rgba(0, 0, 0, 0.3);
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+
+    .other-stores-title {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .store-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .store-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    .store-item a {
+      color: var(--muted);
+      text-decoration: none;
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      gap: 12px;
+    }
+
+    .store-item a:hover {
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Monitor de Preços (Camisas)</h1>
+    <span class="update-time" id="last-update">Carregando...</span>
+  </header>
+
+  <div class="grid" id="cards-container"></div>
+
+  <script>
+    const DADOS_EXEMPLO = {
+      atualizado_em: "Prévia Visual (Exemplo)",
+      camisas: [
+        {
+          nome: "Santos Camisa III 25/26",
+          melhor_oferta: { loja: "FutFanatics", preco_texto: "R$ 249,90", link: "#" },
+          outras_lojas: [
+            { loja: "Netshoes", preco_texto: "R$ 269,99", link: "#" },
+            { loja: "Centauro", preco_texto: "R$ 279,90", link: "#" }
+          ]
+        },
+        {
+          nome: "Man City Camisa I 25/26",
+          melhor_oferta: { loja: "Puma", preco_texto: "R$ 349,90", link: "#" },
+          outras_lojas: [
+            { loja: "Netshoes", preco_texto: "R$ 369,90", link: "#" },
+            { loja: "Centauro", preco_texto: "R$ 379,90", link: "#" }
+          ]
+        },
+        {
+          nome: "Man City Camisa II 25/26",
+          melhor_oferta: { loja: "Centauro", preco_texto: "R$ 339,90", link: "#" },
+          outras_lojas: [
+            { loja: "Puma", preco_texto: "R$ 349,90", link: "#" },
+            { loja: "Magalu", preco_texto: "R$ 359,90", link: "#" }
+          ]
+        },
+        {
+          nome: "Red Bull Bragantino Camisa III 25/26",
+          melhor_oferta: { loja: "FutFanatics", preco_texto: "R$ 279,90", link: "#" },
+          outras_lojas: [
+            { loja: "Puma", preco_texto: "R$ 299,90", link: "#" },
+            { loja: "Netshoes", preco_texto: "R$ 319,90", link: "#" }
+          ]
+        }
+      ]
+    };
+
+    function renderizar(dados) {
+      document.getElementById("last-update").innerText = "Atualizado: " + dados.atualizado_em;
+      const container = document.getElementById("cards-container");
+      container.innerHTML = "";
+
+      dados.camisas.forEach((camisa) => {
+        if (!camisa.melhor_oferta) return;
+
+        const outrasHtml = camisa.outras_lojas
+          .map(
+            (item) => `
+              <li class="store-item">
+                <a href="${item.link}" target="_blank" rel="noopener noreferrer">
+                  <span>${item.loja}</span>
+                  <span>${item.preco_texto}</span>
+                </a>
+              </li>
+            `
+          )
+          .join("");
+
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div>
+            <h2 class="card-title">${camisa.nome}</h2>
+            <a href="${camisa.melhor_oferta.link}" target="_blank" rel="noopener noreferrer" class="best-deal">
+              <div class="best-label">Menor Preço Hoje</div>
+              <div class="best-price-row">
+                <span class="best-price">${camisa.melhor_oferta.preco_texto}</span>
+                <span class="best-store">${camisa.melhor_oferta.loja}</span>
+              </div>
+            </a>
+          </div>
+          <div>
+            <div class="other-stores-title">Outras lojas</div>
+            <ul class="store-list">${outrasHtml}</ul>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    fetch("precos.json")
+      .then((res) => {
+        if (!res.ok) throw new Error("Sem precos.json");
+        return res.json();
+      })
+      .then((data) => renderizar(data))
+      .catch(() => renderizar(DADOS_EXEMPLO));
+  </script>
+</body>
+</html>
