@@ -10,13 +10,14 @@ CAMISAS = [
     {
         "id": "santos-iii",
         "nome": "Santos Camisa III",
-        "busca": "Camisa Santos III 26/27 Umbro",
+        "busca": "Camisa Santos III Umbro masculina",
         "obrigatorias_all": ["santos"],
-        "incluir_any": ["iii", "3", "third", "26/27"],
+        "incluir_any": ["iii", "3", "third", "preta", "preto"],
         "excluir": [
             "infantil", "juvenil", "feminina", "baby", "goleiro", "treino",
-            "pré-jogo", "pre-jogo", "aquecimento", "camisa i ", "camisa ii",
-            "of.1", "of. 1", "oficial 1", "branca", "blaze", "2023", "2024", "23/24"
+            "pré-jogo", "pre-jogo", "aquecimento", "manga longa", "long sleeve",
+            "camisa i", "camisa ii", "of.1", "of. 1", "oficial 1", "branca",
+            "blaze", "2023", "2024", "23/24"
         ],
     },
     {
@@ -24,35 +25,36 @@ CAMISAS = [
         "nome": "Man City Camisa I 25/26",
         "busca": "Camisa Manchester City I 25/26 Puma",
         "obrigatorias_all": ["city"],
-        "incluir_any": ["25/26", "home", "i ", "1 "],
+        "incluir_any": ["25/26", "home", "i ", "1 ", "azul"],
         "excluir": [
             "infantil", "juvenil", "feminina", "baby", "goleiro", "treino",
-            "pré-jogo", "pre-jogo", "aquecimento", "camisa ii", "camisa iii",
-            "away", "third", "24/25", "26/27"
+            "pré-jogo", "pre-jogo", "aquecimento", "manga longa", "long sleeve",
+            "camisa ii", "camisa iii", "away", "third", "24/25", "26/27"
         ],
     },
     {
         "id": "mancity-ii-25-26",
-        "nome": "Man City Camisa II 25/26",
-        "busca": "Camisa Manchester City II 25/26 Puma",
+        "nome": "Man City Camisa II",
+        "busca": "Camisa Manchester City II Puma masculina",
         "obrigatorias_all": ["city"],
-        "incluir_any": ["25/26", "away", "ii", "preta", "preto"],
+        "incluir_any": ["ii", "away", "preta", "preto"],
         "excluir": [
             "infantil", "juvenil", "feminina", "baby", "goleiro", "treino",
-            "pré-jogo", "pre-jogo", "aquecimento", "camisa i ", "home",
-            "third", "24/25", "26/27", "amarelo", "amarela"
+            "pré-jogo", "pre-jogo", "aquecimento", "manga longa", "long sleeve",
+            "camisa i", "camisa iii", "home", "third", "24/25", "amarelo", "amarela"
         ],
     },
     {
         "id": "bragantino-third",
         "nome": "Red Bull Bragantino Third",
-        "busca": "Camisa Red Bull Bragantino Third 2026 Puma",
+        "busca": "Camisa Red Bull Bragantino Third Puma",
         "obrigatorias_all": ["bragantino"],
-        "incluir_any": ["iii", "3", "third", "2026", "26/27"],
+        "incluir_any": ["iii", "3", "third"],
         "excluir": [
             "infantil", "juvenil", "feminina", "baby", "goleiro", "treino",
-            "pré-jogo", "pre-jogo", "aquecimento", "camisa i ", "camisa ii",
-            "home", "away", "2025", "24/25", "new balance"
+            "pré-jogo", "pre-jogo", "aquecimento", "manga longa", "long sleeve",
+            "camisa i", "camisa ii", "bragantino ii", "home", "away",
+            "2025", "24/25", "new balance"
         ],
     },
 ]
