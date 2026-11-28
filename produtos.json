@@ -1,24 +1,32 @@
 [
   {
     "id": "santos-iii",
-    "nome": "Santos Camisa III 26/27",
-    "imagem": "URL_DA_IMAGEM_OFICIAL_DA_CAMISA",
+    "nome": "Santos Camisa III",
+    "imagem": "",
     "lojas": [
+      {
+        "loja": "Netshoes",
+        "url": "https://www.netshoes.com.br/p/camisa-santos-iii-2627-sn-torcedor-umbro-masculina-preto+branco-SID-021G-026"
+      },
+      {
+        "loja": "Amazon.com.br",
+        "url": "https://www.amazon.com.br/dp/B0HMFRY3ZG"
+      },
+      {
+        "loja": "Centauro",
+        "url": "COLE_A_URL_COMPLETA_DA_CENTAURO_AQUI"
+      },
       {
         "loja": "FutFanatics",
         "url": "https://www.futfanatics.com.br/camisa-umbro-santos-iii-2026"
       },
       {
-        "loja": "Centauro",
-        "url": "https://www.centauro.com.br/camisa-do-santos-iii-26-27-umbro-masculina-..."
-      },
-      {
-        "loja": "Netshoes",
-        "url": "https://www.netshoes.com.br/p/camisa-santos-iii-2627-..."
+        "loja": "Magalu",
+        "url": "https://www.magazineluiza.com.br/camisa-santos-iii-26-27-s-n-torcedor-umbro-masculina/p/hceh6kcch9/es/emti/"
       },
       {
         "loja": "Santos Store",
-        "url": "https://www.santosstore.com.br/..."
+        "url": "https://www.santosstore.com.br/p/camisa-santos-iii-2627-sn-torcedor-umbro-masculina-preto+branco-SID-021G-026"
       }
     ]
   }
