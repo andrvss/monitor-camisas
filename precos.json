@@ -1,24 +1,17 @@
 {
-  "atualizado_em": "24/12/2026 às 14:29",
+  "atualizado_em": "25/12/2026 às 14:25",
   "camisas": [
     {
       "id": "santos-iii",
       "nome": "Santos Camisa III",
       "imagem": "https://images.tcdn.com.br/img/img_prod/311840/camisa_umbro_santos_iii_2026_1_20260911202008_5cd0836e62a0.jpg",
       "melhor_oferta": {
-        "loja": "Amazon.com.br",
-        "preco_texto": "R$ 110,01",
-        "valor_num": 110.01,
-        "link": "https://www.amazon.com.br/dp/B0HMFRY3ZG"
+        "loja": "FutFanatics",
+        "preco_texto": "R$ 269,91",
+        "valor_num": 269.91,
+        "link": "https://www.futfanatics.com.br/camisa-umbro-santos-iii-2026"
       },
-      "outras_lojas": [
-        {
-          "loja": "FutFanatics",
-          "preco_texto": "R$ 349,90",
-          "valor_num": 349.9,
-          "link": "https://www.futfanatics.com.br/camisa-umbro-santos-iii-2026"
-        }
-      ]
+      "outras_lojas": []
     }
   ]
 }
